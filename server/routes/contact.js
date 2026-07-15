@@ -1,6 +1,7 @@
 import express from "express";
 import mongoose from "mongoose";
 import Contact from "../models/Contact.js";
+import { sendNotificationEmail } from "../config/mailer.js";
 
 const router = express.Router();
 
@@ -32,6 +33,22 @@ router.post("/", async (req, res) => {
     }
 
     const entry = await Contact.create({ name, email, company, subject, message });
+
+    // Fire-and-forget — don't make the visitor wait on email delivery.
+    sendNotificationEmail({
+      subject: `New contact form message from ${name}`,
+      replyTo: email,
+      html: `
+        <h2>New message from the Xonthrox contact form</h2>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Company:</strong> ${company || "—"}</p>
+        <p><strong>Subject:</strong> ${subject || "—"}</p>
+        <p><strong>Message:</strong></p>
+        <p>${message.replace(/\n/g, "<br>")}</p>
+      `,
+    });
+
     return res
       .status(201)
       .json({ success: true, message: "Thanks! We'll be in touch soon.", id: entry._id });

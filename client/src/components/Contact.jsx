@@ -69,14 +69,14 @@ export default function Contact() {
               <div className="ci">📞</div>
               <div>
                 <small>Phone</small>
-                <span>+1 (555) 010-2026</span>
+                <span>+91 8874087494</span>
               </div>
             </div>
             <div className="contact-item">
               <div className="ci">📍</div>
               <div>
                 <small>Headquarters</small>
-                <span>San Francisco · Remote-first</span>
+                <span>Remote First • Serving Clients Worldwide • India Based </span>
               </div>
             </div>
           </div>
