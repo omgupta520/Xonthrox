@@ -1,20 +1,5 @@
 import { useEffect, useState } from "react";
-
-const CHECKOUT_SRC = "https://checkout.razorpay.com/v1/checkout.js";
-
-// Load Razorpay's checkout script once, only when someone starts paying.
-function loadCheckout() {
-  if (window.Razorpay) return Promise.resolve(true);
-  return new Promise((resolve) => {
-    const s = document.createElement("script");
-    s.src = CHECKOUT_SRC;
-    s.onload = () => resolve(true);
-    s.onerror = () => resolve(false);
-    document.body.appendChild(s);
-  });
-}
-
-export const formatINR = (n) => "₹" + n.toLocaleString("en-IN");
+import { formatINR, startPayment } from "../payments.js";
 
 export default function EnrollModal({ course, onClose }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "" });
@@ -39,62 +24,11 @@ export default function EnrollModal({ course, onClose }) {
     setStatus(null);
     setLoading(true);
     try {
-      const ok = await loadCheckout();
-      if (!ok) throw new Error("Could not load the payment window. Check your connection.");
-
-      // 1. Ask our server to create the order (it decides the price).
-      const res = await fetch("/api/payments/order", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ courseId: course.id, ...form }),
-      });
-      const order = await res.json().catch(() => ({}));
-      if (!res.ok || !order.orderId) {
-        throw new Error(order.error || "Online payments are not available right now. Please contact us.");
-      }
-
-      // 2. Open Razorpay checkout (UPI, cards incl. international, netbanking, wallets).
-      const rzp = new window.Razorpay({
-        key: order.keyId,
-        order_id: order.orderId,
-        amount: order.amount,
-        currency: order.currency,
-        name: "Xonthrox",
-        description: order.courseTitle,
-        image: window.location.origin + "/logo.png",
-        prefill: { name: form.name, email: form.email, contact: form.phone },
-        theme: { color: "#8b5cf6" },
-        handler: async (resp) => {
-          // 3. Ask our server to verify the payment signature.
-          try {
-            const v = await fetch("/api/payments/verify", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(resp),
-            });
-            const data = await v.json().catch(() => ({}));
-            if (!v.ok) throw new Error(data.error);
-            setPaid(data.paymentId);
-          } catch (err) {
-            setStatus({
-              type: "err",
-              text:
-                (err.message || "We couldn't confirm your payment.") +
-                ` If money was deducted, contact us with payment ID ${resp.razorpay_payment_id}.`,
-            });
-          } finally {
-            setLoading(false);
-          }
-        },
-        modal: { ondismiss: () => setLoading(false) },
-      });
-      rzp.on("payment.failed", (resp) => {
-        setStatus({ type: "err", text: resp.error?.description || "Payment failed. Please try again." });
-        setLoading(false);
-      });
-      rzp.open();
+      const paymentId = await startPayment({ type: "course", courseId: course.id }, form);
+      if (paymentId) setPaid(paymentId);
     } catch (err) {
       setStatus({ type: "err", text: err.message || "Something went wrong." });
+    } finally {
       setLoading(false);
     }
   };

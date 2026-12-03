@@ -13,7 +13,7 @@ Xonthrox/
 - Animated hero, services grid, about, animated stat counters, "why us", contact form, footer
 - Contact form  → `POST /api/contact`  (stored in MongoDB)
 - Newsletter    → `POST /api/newsletter`
-- Course payments (Razorpay: UPI, Indian + international cards) → `POST /api/payments/order`, `POST /api/payments/verify`
+- Payments (Razorpay: UPI, Indian + international cards) — custom amounts on `/pay`, optional fixed course prices → `POST /api/payments/order`, `POST /api/payments/verify`
 - Works **without** MongoDB too — the API degrades gracefully so you can demo the UI
 
 ## Run it
@@ -37,7 +37,14 @@ The Vite dev server proxies `/api/*` to the backend on port 5000.
 
 ## Payments (Razorpay)
 
-Each course on `/training` has an **Enroll & Pay** button. The server creates a
+**`/pay` — custom payments.** Anyone can pay any amount (₹100 – ₹5,00,000) for a
+service or course: they enter the amount, pick what it's for, and add an optional
+note/invoice number. Course cards on `/training` have a **Pay fees** button that
+opens `/pay` with that course pre-selected.
+
+**Fixed course prices** are currently hidden (`SHOW_PRICES = false` in
+`client/src/courses.js`). Set it to `true` to show prices and an **Enroll & Pay**
+button on each course. The server creates a
 Razorpay order (it sets the price — see `server/config/courses.js`), the visitor
 pays in Razorpay Checkout (UPI, cards, netbanking, wallets, international cards),
 and the server verifies the payment signature before marking it paid in MongoDB

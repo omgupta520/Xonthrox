@@ -8,6 +8,7 @@ const links = [
   { href: "/#why", label: "Why Xonthrox" },
   { href: "/#stats", label: "Impact" },
   { href: "/#contact", label: "Contact" },
+  { href: "/pay", label: "Pay Online", mobileOnly: true },
 ];
 
 export default function Navbar({ active }) {
@@ -87,7 +88,7 @@ export default function Navbar({ active }) {
                 </div>
               </div>
             ) : (
-              <a key={l.href} href={l.href} onClick={closeAll}>
+              <a key={l.href} href={l.href} onClick={closeAll} className={l.mobileOnly ? "mobile-only" : ""}>
                 {l.label}
               </a>
             )
@@ -95,6 +96,9 @@ export default function Navbar({ active }) {
         </div>
 
         <div className="nav-cta">
+          <a href="/pay" className={`btn btn-ghost nav-pay ${active === "pay" ? "active" : ""}`}>
+            Pay
+          </a>
           <a href="/#contact" className="btn btn-primary">
             Get Started
           </a>

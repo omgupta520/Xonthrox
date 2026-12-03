@@ -17,7 +17,13 @@ const keys = () => ({
   keySecret: process.env.RAZORPAY_KEY_SECRET,
 });
 
-// POST /api/payments/order — create a Razorpay order for a course
+// Custom-payment limits in INR — keep in sync with client/src/payments.js.
+const MIN_AMOUNT = 100;
+const MAX_AMOUNT = 500000;
+
+// POST /api/payments/order — create a Razorpay order
+//   { type: "course", courseId, name, email, phone }            fixed course price
+//   { type: "custom", amount, purpose, note, name, email, phone } amount chosen by the buyer
 router.post("/order", async (req, res) => {
   const { keyId, keySecret } = keys();
   if (!keyId || !keySecret) {
@@ -27,12 +33,8 @@ router.post("/order", async (req, res) => {
   }
 
   try {
-    const { courseId, name, email, phone } = req.body;
-    const course = Object.hasOwn(COURSE_PRICES, courseId) ? COURSE_PRICES[courseId] : null;
+    const { type = "course", courseId, name, email, phone } = req.body;
 
-    if (!course) {
-      return res.status(400).json({ success: false, error: "Unknown course." });
-    }
     if (typeof name !== "string" || typeof email !== "string" || !name.trim() || !email) {
       return res.status(400).json({ success: false, error: "Name and email are required." });
     }
@@ -42,7 +44,34 @@ router.post("/order", async (req, res) => {
         .json({ success: false, error: "Please provide a valid email address." });
     }
 
-    const amount = Math.round(course.price * 100); // rupees → paise
+    // Work out what is being paid for and how much (in rupees).
+    let rupees, title, purpose, note;
+    if (type === "custom") {
+      rupees = Number(req.body.amount);
+      purpose = typeof req.body.purpose === "string" ? req.body.purpose.trim().slice(0, 150) : "";
+      note = typeof req.body.note === "string" ? req.body.note.trim().slice(0, 500) : "";
+      if (!Number.isInteger(rupees) || rupees < MIN_AMOUNT || rupees > MAX_AMOUNT) {
+        return res.status(400).json({
+          success: false,
+          error: `Enter a whole amount between ₹${MIN_AMOUNT.toLocaleString("en-IN")} and ₹${MAX_AMOUNT.toLocaleString("en-IN")}.`,
+        });
+      }
+      if (!purpose) {
+        return res
+          .status(400)
+          .json({ success: false, error: "Please tell us what this payment is for." });
+      }
+      title = `Payment: ${purpose}`;
+    } else {
+      const course = Object.hasOwn(COURSE_PRICES, courseId) ? COURSE_PRICES[courseId] : null;
+      if (!course) {
+        return res.status(400).json({ success: false, error: "Unknown course." });
+      }
+      rupees = course.price; // price comes from the server, never the browser
+      title = course.title;
+    }
+
+    const amount = Math.round(rupees * 100); // rupees → paise
     const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
       headers: {
@@ -53,7 +82,7 @@ router.post("/order", async (req, res) => {
         amount,
         currency: "INR",
         receipt: `xon_${Date.now()}`,
-        notes: { courseId, courseTitle: course.title, name, email },
+        notes: { type, courseId: courseId || "", title, name, email },
       }),
     });
     const order = await rzpRes.json();
@@ -66,8 +95,11 @@ router.post("/order", async (req, res) => {
 
     if (dbReady()) {
       await Payment.create({
-        courseId,
-        courseTitle: course.title,
+        type: type === "custom" ? "custom" : "course",
+        courseId: type === "custom" ? undefined : courseId,
+        courseTitle: title,
+        purpose,
+        note,
         amount,
         currency: "INR",
         name,
@@ -76,7 +108,7 @@ router.post("/order", async (req, res) => {
         orderId: order.id,
       });
     } else {
-      console.log("💳 Order created (no DB):", { orderId: order.id, courseId, email });
+      console.log("💳 Order created (no DB):", { orderId: order.id, title, amount, email });
     }
 
     return res.json({
@@ -85,7 +117,7 @@ router.post("/order", async (req, res) => {
       orderId: order.id,
       amount,
       currency: "INR",
-      courseTitle: course.title,
+      description: title,
     });
   } catch (err) {
     console.error("Payment order error:", err.message);
@@ -135,15 +167,16 @@ router.post("/verify", async (req, res) => {
 
     if (entry) {
       sendNotificationEmail({
-        subject: `New enrollment: ${entry.courseTitle} — ${entry.name}`,
+        subject: `${entry.type === "custom" ? "New payment" : "New enrollment"}: ${entry.courseTitle} — ${entry.name}`,
         replyTo: entry.email,
         html: `
-          <h2>New paid enrollment</h2>
+          <h2>${entry.type === "custom" ? "New custom payment" : "New paid enrollment"}</h2>
           <p><strong>Course:</strong> ${esc(entry.courseTitle)}</p>
           <p><strong>Amount:</strong> ₹${(entry.amount / 100).toLocaleString("en-IN")}</p>
           <p><strong>Name:</strong> ${esc(entry.name)}</p>
           <p><strong>Email:</strong> ${esc(entry.email)}</p>
           <p><strong>Phone:</strong> ${esc(entry.phone || "—")}</p>
+          ${entry.note ? `<p><strong>Note:</strong> ${esc(entry.note)}</p>` : ""}
           <p><strong>Payment ID:</strong> ${esc(razorpay_payment_id)}</p>
         `,
       });
@@ -151,7 +184,7 @@ router.post("/verify", async (req, res) => {
 
     return res.json({
       success: true,
-      message: "Payment successful! We'll email you the course details shortly.",
+      message: "Payment successful! We'll be in touch shortly.",
       paymentId: razorpay_payment_id,
     });
   } catch (err) {

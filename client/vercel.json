@@ -7,6 +7,10 @@
     {
       "source": "/training",
       "destination": "/index.html"
+    },
+    {
+      "source": "/pay",
+      "destination": "/index.html"
     }
   ]
 }

@@ -8,10 +8,15 @@ import WhyUs from "./components/WhyUs.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import TrainingPage from "./pages/TrainingPage.jsx";
+import PayPage from "./pages/PayPage.jsx";
 
-// Very small router: "/training" shows the Training page, everything else the home page.
+// Very small router: "/training" and "/pay" have their own pages, everything else is home.
 const path = window.location.pathname.replace(/\/+$/, "") || "/";
-const isTraining = path === "/training";
+const PAGES = {
+  "/training": { component: TrainingPage, title: "Training — Xonthrox", nav: "training" },
+  "/pay": { component: PayPage, title: "Pay — Xonthrox", nav: "pay" },
+};
+const page = PAGES[path];
 
 function Home() {
   return (
@@ -30,7 +35,7 @@ export default function App() {
   // After a page load like "/#contact" or "/training#training-ai",
   // scroll to that section once React has drawn it.
   useEffect(() => {
-    if (isTraining) document.title = "Training — Xonthrox";
+    if (page) document.title = page.title;
     const id = window.location.hash.slice(1);
     if (!id) return;
     const t = setTimeout(() => {
@@ -41,8 +46,8 @@ export default function App() {
 
   return (
     <>
-      <Navbar active={isTraining ? "training" : null} />
-      {isTraining ? <TrainingPage /> : <Home />}
+      <Navbar active={page?.nav ?? null} />
+      {page ? <page.component /> : <Home />}
       <Footer />
     </>
   );

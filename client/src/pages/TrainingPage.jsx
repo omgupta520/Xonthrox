@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useReveal } from "../useReveal.js";
-import EnrollModal, { formatINR } from "../components/EnrollModal.jsx";
-import { courses } from "../courses.js";
+import EnrollModal from "../components/EnrollModal.jsx";
+import { formatINR } from "../payments.js";
+import { courses, SHOW_PRICES } from "../courses.js";
 
 export default function TrainingPage() {
   const ref = useReveal();
@@ -41,14 +42,26 @@ export default function TrainingPage() {
                   <span>📈 {c.level}</span>
                 </div>
                 <div className="course-buy">
-                  <div className="course-price">{formatINR(c.price)}</div>
+                  {SHOW_PRICES && <div className="course-price">{formatINR(c.price)}</div>}
                   <div className="course-actions">
-                    <button type="button" className="btn btn-primary" onClick={() => setEnrolling(c)}>
-                      Enroll &amp; Pay
-                    </button>
-                    <a href="/#contact" className="btn btn-ghost">
-                      Enquire
-                    </a>
+                    {SHOW_PRICES ? (
+                      <button type="button" className="btn btn-primary" onClick={() => setEnrolling(c)}>
+                        Enroll &amp; Pay
+                      </button>
+                    ) : (
+                      <a href="/#contact" className="btn btn-primary">
+                        Enquire now
+                      </a>
+                    )}
+                    {SHOW_PRICES ? (
+                      <a href="/#contact" className="btn btn-ghost">
+                        Enquire
+                      </a>
+                    ) : (
+                      <a href={`/pay?for=${encodeURIComponent(c.title)}`} className="btn btn-ghost">
+                        Pay fees
+                      </a>
+                    )}
                   </div>
                 </div>
               </article>

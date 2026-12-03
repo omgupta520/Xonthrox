@@ -413,6 +413,105 @@ img {
   to { transform: translateX(-50%); }
 }
 
+/* ---------- Pay page ---------- */
+.pay-card {
+  max-width: 620px;
+  margin: 48px auto 0;
+}
+.pay-card:hover {
+  transform: none;
+}
+.pay-form {
+  display: grid;
+  gap: 16px;
+}
+/* let fields shrink to the card width on small screens */
+.pay-form .field,
+.pay-form .form-row > * {
+  min-width: 0;
+}
+.pay-form .field > input,
+.pay-form .field > select,
+.pay-form .field > textarea,
+.pay-form .amount-input {
+  width: 100%;
+  min-width: 0;
+}
+.amount-input {
+  display: flex;
+  align-items: center;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding-left: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.amount-input:focus-within {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+.amount-input > span {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.field .amount-input input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.3rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.field .amount-input input:focus {
+  box-shadow: none;
+}
+.quick-amounts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: -6px;
+}
+.chip {
+  font: inherit;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(120, 140, 220, 0.06);
+  color: var(--text);
+  cursor: pointer;
+}
+.chip:hover,
+.chip.active {
+  background: var(--grad-soft);
+  border-color: var(--cyan);
+}
+.field select {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.field select:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+}
+.nav-cta .nav-pay {
+  padding: 10px 20px;
+}
+.nav-cta .nav-pay.active {
+  border-color: var(--cyan);
+}
+.nav-links a.mobile-only {
+  display: none;
+}
+
 /* ---------- Training ---------- */
 .page-hero {
   padding-top: 150px;
@@ -1008,6 +1107,7 @@ img {
 }
 
 @media (max-width: 720px) {
+  .pay-card { padding: 22px; }
   .nav-links { display: none; }
   .nav-links.open {
     display: flex;
@@ -1042,6 +1142,8 @@ img {
   .nav-links.open .nav-drop.open .nav-drop-menu { display: grid; }
   .nav-links.open .nav-drop-menu a { border-bottom: none; padding: 10px 12px; }
   .nav-drop-menu::before { display: none; }
+  .nav-links.open a.mobile-only { display: block; }
+  .form-row { grid-template-columns: 1fr; }
   .nav-toggle { display: block; }
   .nav-cta .btn-ghost,
   .nav-cta .btn-primary { display: none; }

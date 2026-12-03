@@ -1,4 +1,9 @@
-// Training programmes shown in the navbar dropdown and the Training section.
+// Training programmes shown in the navbar dropdown and the Training page.
+
+// Set to true to show each course's price and a fixed-price "Enroll & Pay" button.
+// While false, no prices appear on the site; students pay via the /pay page.
+export const SHOW_PRICES = false;
+
 export const courses = [
   {
     id: "training-programming",

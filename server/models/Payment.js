@@ -2,8 +2,11 @@ import mongoose from "mongoose";
 
 const paymentSchema = new mongoose.Schema(
   {
-    courseId: { type: String, required: true },
-    courseTitle: { type: String, required: true },
+    type: { type: String, enum: ["course", "custom"], default: "course" },
+    courseId: { type: String }, // set for course payments
+    courseTitle: { type: String, required: true }, // course name, or "Payment: <purpose>"
+    purpose: { type: String, trim: true, maxlength: 150 }, // custom payments
+    note: { type: String, trim: true, maxlength: 500 }, // custom payments
     amount: { type: Number, required: true }, // in paise (₹1 = 100 paise)
     currency: { type: String, default: "INR" },
     name: { type: String, required: true, trim: true, maxlength: 100 },
