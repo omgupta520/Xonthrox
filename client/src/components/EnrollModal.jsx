@@ -48,8 +48,10 @@ export default function EnrollModal({ course, onClose }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ courseId: course.id, ...form }),
       });
-      const order = await res.json();
-      if (!res.ok) throw new Error(order.error || "Could not start the payment.");
+      const order = await res.json().catch(() => ({}));
+      if (!res.ok || !order.orderId) {
+        throw new Error(order.error || "Online payments are not available right now. Please contact us.");
+      }
 
       // 2. Open Razorpay checkout (UPI, cards incl. international, netbanking, wallets).
       const rzp = new window.Razorpay({
@@ -70,7 +72,7 @@ export default function EnrollModal({ course, onClose }) {
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify(resp),
             });
-            const data = await v.json();
+            const data = await v.json().catch(() => ({}));
             if (!v.ok) throw new Error(data.error);
             setPaid(data.paymentId);
           } catch (err) {
