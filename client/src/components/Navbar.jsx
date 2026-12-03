@@ -2,15 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { courses } from "../courses.js";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Solutions" },
-  { href: "#training", label: "Training", dropdown: courses },
-  { href: "#why", label: "Why Xonthrox" },
-  { href: "#stats", label: "Impact" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Solutions" },
+  { href: "/training", label: "Training", dropdown: courses },
+  { href: "/#why", label: "Why Xonthrox" },
+  { href: "/#stats", label: "Impact" },
+  { href: "/#contact", label: "Contact" },
 ];
 
-export default function Navbar() {
+export default function Navbar({ active }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [dropOpen, setDropOpen] = useState(false);
@@ -46,7 +46,7 @@ export default function Navbar() {
   return (
     <nav className={`nav ${scrolled ? "scrolled" : ""}`}>
       <div className="container nav-inner">
-        <a href="#top" className="brand">
+        <a href="/" className="brand">
           <img src="/logo.png" alt="Xonthrox logo" />
           <span>XONTHROX</span>
         </a>
@@ -57,7 +57,7 @@ export default function Navbar() {
               <div
                 key={l.href}
                 ref={dropRef}
-                className={`nav-drop ${dropOpen ? "open" : ""}`}
+                className={`nav-drop ${dropOpen ? "open" : ""} ${active === "training" ? "active" : ""}`}
                 // Hover opens it on desktop; in the mobile menu it opens on tap only.
                 onMouseEnter={() => !open && setDropOpen(true)}
                 onMouseLeave={() => !open && setDropOpen(false)}
@@ -73,7 +73,7 @@ export default function Navbar() {
                 </button>
                 <div className="nav-drop-menu" role="menu">
                   {l.dropdown.map((c) => (
-                    <a key={c.id} href={`#${c.id}`} role="menuitem" onClick={closeAll}>
+                    <a key={c.id} href={`/training#${c.id}`} role="menuitem" onClick={closeAll}>
                       <span className="nav-drop-icon">{c.icon}</span>
                       <span>
                         <strong>{c.title}</strong>
@@ -95,7 +95,7 @@ export default function Navbar() {
         </div>
 
         <div className="nav-cta">
-          <a href="#contact" className="btn btn-primary">
+          <a href="/#contact" className="btn btn-primary">
             Get Started
           </a>
           <button

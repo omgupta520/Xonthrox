@@ -247,6 +247,7 @@ img {
   transition: color 0.2s ease;
 }
 .nav-drop-toggle:hover,
+.nav-drop.active .nav-drop-toggle,
 .nav-drop.open .nav-drop-toggle {
   color: var(--text);
 }
@@ -413,6 +414,27 @@ img {
 }
 
 /* ---------- Training ---------- */
+.page-hero {
+  padding-top: 150px;
+  min-height: 100vh;
+}
+.page-title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+.breadcrumb {
+  font-size: 0.85rem;
+  color: var(--muted-2);
+  margin-bottom: 18px;
+}
+.breadcrumb a {
+  color: var(--muted);
+}
+.breadcrumb a:hover {
+  color: var(--text);
+}
+.breadcrumb span {
+  margin: 0 4px;
+}
 .course-grid {
   margin-top: 56px;
 }
