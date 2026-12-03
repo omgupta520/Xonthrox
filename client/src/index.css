@@ -438,6 +438,21 @@ img {
 .course-grid {
   margin-top: 56px;
 }
+/* flex instead of grid so a short last row is centred */
+.grid.course-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.course-grid > .course-card {
+  flex: 0 1 calc((100% - 48px) / 3);
+}
+@media (max-width: 960px) {
+  .course-grid > .course-card { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (max-width: 720px) {
+  .course-grid > .course-card { flex-basis: 100%; }
+}
 .course-card {
   display: flex;
   flex-direction: column;

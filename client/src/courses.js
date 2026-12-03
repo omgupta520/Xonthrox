@@ -1,10 +1,20 @@
 // Training programmes shown in the navbar dropdown and the Training section.
 export const courses = [
   {
+    id: "training-programming",
+    icon: "⌨️",
+    title: "Programming Fundamentals",
+    short: "Python, C++, Java & problem solving",
+    desc: "Start from zero and learn to think like a programmer: core concepts, OOP and data structures in Python, C++ and Java.",
+    topics: ["Logic & problem solving", "Python, C++ & Java", "OOP", "Data structures & algorithms"],
+    duration: "10 weeks",
+    level: "Absolute beginner",
+  },
+  {
     id: "training-ai",
     icon: "🧠",
     title: "AI & Machine Learning",
-    short: "Python, ML models, deep learning & GenAI",
+    short: "ML, deep learning & GenAI",
     desc: "Go from Python basics to building, training and deploying machine learning and generative AI models on real datasets.",
     topics: ["Python for data", "Machine learning", "Deep learning", "LLMs & prompt engineering"],
     duration: "12 weeks",
@@ -29,5 +39,15 @@ export const courses = [
     topics: ["HTML, CSS & JavaScript", "React", "Node.js & Express", "MongoDB & deployment"],
     duration: "16 weeks",
     level: "Beginner → Job-ready",
+  },
+  {
+    id: "training-interview",
+    icon: "🎯",
+    title: "Interview Preparation",
+    short: "DSA, system design, mock interviews",
+    desc: "Get placement-ready with coding interview practice, system design, a polished resume and mock interviews with real feedback.",
+    topics: ["DSA & coding rounds", "System design basics", "Resume & LinkedIn", "Mock interviews & HR"],
+    duration: "6 weeks",
+    level: "Final-year & job seekers",
   },
 ];
