@@ -500,9 +500,110 @@ img {
   color: var(--muted);
   margin-bottom: 22px;
 }
-.course-btn {
+.course-buy {
   margin-top: auto;
-  align-self: flex-start;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.course-price {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.course-actions .btn {
+  padding: 11px 20px;
+}
+
+/* ---------- Enroll / payment modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(3, 4, 10, 0.72);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.modal.card {
+  width: 100%;
+  max-width: 440px;
+  overflow: visible;
+}
+.modal.card:hover {
+  transform: none;
+}
+.modal form,
+.modal-success {
+  display: grid;
+  gap: 16px;
+}
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.modal-close:hover {
+  color: var(--text);
+}
+.modal-head {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding-right: 24px;
+}
+.modal-head .course-icon,
+.modal-success .course-icon {
+  margin-bottom: 0;
+  flex: 0 0 54px;
+}
+.modal h3 {
+  font-size: 1.15rem;
+}
+.modal-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.modal-price small {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.field > span {
+  font-size: 0.82rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+.modal-pay {
+  justify-content: center;
+}
+.modal-pay:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.modal-note {
+  font-size: 0.78rem;
+  color: var(--muted-2);
+  text-align: center;
+  line-height: 1.6;
+}
+.modal-success {
+  text-align: center;
+  justify-items: center;
+}
+.modal-success p {
+  color: var(--muted);
 }
 
 /* ---------- Grid helpers ---------- */

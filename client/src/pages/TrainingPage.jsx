@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { useReveal } from "../useReveal.js";
+import EnrollModal, { formatINR } from "../components/EnrollModal.jsx";
 import { courses } from "../courses.js";
 
 export default function TrainingPage() {
   const ref = useReveal();
+  const [enrolling, setEnrolling] = useState(null); // course being paid for
   return (
     <main>
       <section className="section page-hero" id="training" ref={ref}>
@@ -37,14 +40,23 @@ export default function TrainingPage() {
                   <span>⏱ {c.duration}</span>
                   <span>📈 {c.level}</span>
                 </div>
-                <a href="/#contact" className="btn btn-ghost course-btn">
-                  Enquire now →
-                </a>
+                <div className="course-buy">
+                  <div className="course-price">{formatINR(c.price)}</div>
+                  <div className="course-actions">
+                    <button type="button" className="btn btn-primary" onClick={() => setEnrolling(c)}>
+                      Enroll &amp; Pay
+                    </button>
+                    <a href="/#contact" className="btn btn-ghost">
+                      Enquire
+                    </a>
+                  </div>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
+      {enrolling && <EnrollModal course={enrolling} onClose={() => setEnrolling(null)} />}
     </main>
   );
 }

@@ -2,6 +2,7 @@
 export const courses = [
   {
     id: "training-programming",
+    price: 4999, // INR — must match server/config/courses.js
     icon: "⌨️",
     title: "Programming Fundamentals",
     short: "Python, C++, Java & problem solving",
@@ -12,6 +13,7 @@ export const courses = [
   },
   {
     id: "training-ai",
+    price: 14999, // INR — must match server/config/courses.js
     icon: "🧠",
     title: "AI & Machine Learning",
     short: "ML, deep learning & GenAI",
@@ -22,6 +24,7 @@ export const courses = [
   },
   {
     id: "training-automation",
+    price: 9999, // INR — must match server/config/courses.js
     icon: "⚙️",
     title: "Automation",
     short: "RPA, workflows & AI agents",
@@ -32,6 +35,7 @@ export const courses = [
   },
   {
     id: "training-development",
+    price: 19999, // INR — must match server/config/courses.js
     icon: "💻",
     title: "Development",
     short: "Full-stack web with the MERN stack",
@@ -42,6 +46,7 @@ export const courses = [
   },
   {
     id: "training-interview",
+    price: 3999, // INR — must match server/config/courses.js
     icon: "🎯",
     title: "Interview Preparation",
     short: "DSA, system design, mock interviews",

@@ -6,6 +6,7 @@ import rateLimit from "express-rate-limit";
 import connectDB from "./config/db.js";
 import contactRoutes from "./routes/contact.js";
 import newsletterRoutes from "./routes/newsletter.js";
+import paymentRoutes from "./routes/payments.js";
 
 dotenv.config();
 connectDB();
@@ -34,6 +35,7 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/contact", apiLimiter, contactRoutes);
 app.use("/api/newsletter", apiLimiter, newsletterRoutes);
+app.use("/api/payments", apiLimiter, paymentRoutes);
 
 app.listen(PORT, () => {
   console.log(`🚀 Xonthrox API running on http://localhost:${PORT}`);
