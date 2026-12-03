@@ -1,6 +1,7 @@
 import Navbar from "./components/Navbar.jsx";
 import Hero from "./components/Hero.jsx";
 import Services from "./components/Services.jsx";
+import Training from "./components/Training.jsx";
 import About from "./components/About.jsx";
 import Stats from "./components/Stats.jsx";
 import WhyUs from "./components/WhyUs.jsx";
@@ -14,6 +15,7 @@ export default function App() {
       <main>
         <Hero />
         <Services />
+        <Training />
         <About />
         <Stats />
         <WhyUs />
