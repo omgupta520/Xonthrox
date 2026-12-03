@@ -1,27 +1,12 @@
 import { useState } from "react";
 import { MAX_AMOUNT, MIN_AMOUNT, formatINR, startPayment } from "../payments.js";
-import { courses } from "../courses.js";
 
-// What people can say the payment is for.
-const PURPOSES = [
-  ...courses.map((c) => `Training: ${c.title}`),
-  "AI Strategy & Consulting",
-  "Machine Learning Models",
-  "Intelligent Automation",
-  "Generative AI & LLMs",
-  "Data Engineering",
-  "MLOps & Governance",
-  "Project milestone / Invoice",
-  "Other",
-];
+const empty = { name: "", email: "", phone: "", amount: "", purpose: "", note: "" };
 
-const empty = { name: "", email: "", phone: "", amount: "", purpose: "", other: "", note: "" };
-
-// "/pay?for=AI%20%26%20Machine%20Learning" pre-selects that course.
+// "/pay?for=AI%20%26%20Machine%20Learning" fills in the service (used by "Pay fees").
 function initialForm() {
   const wanted = new URLSearchParams(window.location.search).get("for");
-  const match = wanted && PURPOSES.find((p) => p === `Training: ${wanted}`);
-  return { ...empty, purpose: match || "" };
+  return { ...empty, purpose: wanted ? `Training: ${wanted.slice(0, 120)}` : "" };
 }
 
 export default function PayPage() {
@@ -34,7 +19,7 @@ export default function PayPage() {
 
   const amount = Number(form.amount);
   const amountValid = Number.isInteger(amount) && amount >= MIN_AMOUNT && amount <= MAX_AMOUNT;
-  const purpose = form.purpose === "Other" ? form.other.trim() : form.purpose;
+  const purpose = form.purpose.trim();
 
   const pay = async (e) => {
     e.preventDefault();
@@ -125,23 +110,16 @@ export default function PayPage() {
                   </div>
                 </label>
                 <label className="field">
-                  <span>Payment for</span>
-                  <select name="purpose" value={form.purpose} onChange={update} required>
-                    <option value="" disabled>
-                      Select a service
-                    </option>
-                    {PURPOSES.map((p) => (
-                      <option key={p}>{p}</option>
-                    ))}
-                  </select>
+                  <span>Service / payment for</span>
+                  <input
+                    name="purpose"
+                    value={form.purpose}
+                    onChange={update}
+                    required
+                    maxLength={150}
+                    placeholder="e.g. AI consulting, website project, course fee"
+                  />
                 </label>
-                {form.purpose === "Other" && (
-                  <label className="field">
-                    <span>Describe the service</span>
-                    <input name="other" value={form.other} onChange={update} maxLength={150} required />
-                  </label>
-                )}
-
                 <div className="form-row">
                   <label className="field">
                     <span>Full name</span>

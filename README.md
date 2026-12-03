@@ -38,7 +38,7 @@ The Vite dev server proxies `/api/*` to the backend on port 5000.
 ## Payments (Razorpay)
 
 **`/pay` — custom payments.** Anyone can pay any amount (₹100 – ₹5,00,000) for a
-service or course: they enter the amount, pick what it's for, and add an optional
+service or course: they enter the amount, type what it's for, and add an optional
 note/invoice number. Course cards on `/training` have a **Pay fees** button that
 opens `/pay` with that course pre-selected.
 
