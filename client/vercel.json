@@ -3,6 +3,14 @@
     {
       "source": "/api/:path*",
       "destination": "https://xonthrox.onrender.com/api/:path*"
+    },
+    {
+      "source": "/training",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/pay",
+      "destination": "/index.html"
     }
   ]
 }
