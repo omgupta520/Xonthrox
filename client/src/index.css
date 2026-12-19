@@ -530,14 +530,14 @@ img {
     0 12px 36px -8px color-mix(in srgb, var(--c2) 85%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
-a.skill-card {
+.skill-card {
   display: flex;
   flex-direction: column;
   background:
     radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c2) 16%, transparent), transparent 60%),
     linear-gradient(180deg, var(--panel), var(--bg-2));
 }
-a.skill-card::before {
+.skill-card::before {
   content: "";
   position: absolute;
   left: 0;
@@ -547,20 +547,103 @@ a.skill-card::before {
   background: linear-gradient(90deg, var(--c1), var(--c2));
   opacity: 0.85;
 }
-a.skill-card:hover {
+.skill-card:hover {
   border-color: color-mix(in srgb, var(--c1) 55%, transparent);
   box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--c2) 60%, transparent);
 }
-a.skill-card .skill-tags li {
+.skill-card .skill-tags li {
   border-color: color-mix(in srgb, var(--c1) 30%, transparent);
   background: color-mix(in srgb, var(--c2) 10%, transparent);
 }
-a.skill-card .arrow {
+.skill-card .arrow {
   margin-top: auto;
   padding-top: 18px;
   opacity: 1;
   transform: none;
   color: var(--c1);
+}
+
+/* Neon glow on the icon lines, stronger on hover */
+.skill-icon svg {
+  filter: drop-shadow(0 0 4px color-mix(in srgb, var(--c1) 70%, transparent));
+  transition: filter 0.3s ease;
+}
+.card:hover .skill-icon svg {
+  filter: drop-shadow(0 0 7px var(--c1)) drop-shadow(0 0 14px color-mix(in srgb, var(--c2) 60%, transparent));
+}
+
+/* Featured "SaaS AI Solutions" card */
+.featured-card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 40px;
+  background:
+    radial-gradient(80% 120% at 0% 0%, color-mix(in srgb, var(--c1) 16%, transparent), transparent 60%),
+    radial-gradient(70% 120% at 100% 100%, color-mix(in srgb, var(--c2) 18%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--panel), var(--bg-2));
+  border-color: color-mix(in srgb, var(--c1) 35%, transparent);
+}
+.featured-card::before {
+  background: linear-gradient(90deg, var(--c1), #3b82f6, #8b5cf6, var(--c2));
+}
+.featured-card h3 {
+  font-size: 1.7rem;
+  margin: 10px 0 12px;
+}
+.featured-card p {
+  font-size: 1.02rem;
+  margin-bottom: 26px;
+  max-width: 560px;
+}
+.new-badge {
+  display: inline-block;
+  margin-left: 12px;
+  vertical-align: top;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #05060d;
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--c2) 60%, transparent);
+}
+.featured-main .skill-icon {
+  display: inline-grid;
+  vertical-align: middle;
+  margin-bottom: 0;
+}
+.featured-points {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.featured-points li {
+  position: relative;
+  padding: 12px 14px 12px 38px;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  border: 1px solid color-mix(in srgb, var(--c1) 22%, transparent);
+  background: color-mix(in srgb, var(--c2) 8%, rgba(255, 255, 255, 0.02));
+}
+.featured-points li::before {
+  content: "✦";
+  position: absolute;
+  left: 14px;
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (max-width: 960px) {
+  .featured-card { grid-template-columns: 1fr; gap: 28px; padding: 30px; }
+}
+@media (max-width: 480px) {
+  .featured-points { grid-template-columns: 1fr; }
 }
 
 /* Skill syllabus / roadmap page */

@@ -1,7 +1,7 @@
 import { useId } from "react";
 
-// Custom line icons for each skill, keyed by the skill's slug in
-// ../data/skills.js. Drawn with the skill's own two-color gradient, or the
+// Custom line icons for the skills (keyed by slug in ../data/skills.js)
+// and the home page Solutions section. Drawn with the skill's own two-color gradient, or the
 // brand's cyan → magenta gradient when no colors are given.
 const paths = {
   // Neural network: three layers of connected nodes
@@ -87,6 +87,46 @@ const paths = {
       <circle cx="11" cy="13" r="4.5" opacity="0.75" />
       <circle cx="11" cy="13" r="1.3" />
       <path d="M11 13l8.5-8.5M16.5 4.5h3v3" />
+    </>
+  ),
+
+  // ---- Solutions (home page) ----
+  // Compass
+  strategy: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3z" />
+      <circle cx="12" cy="12" r="0.9" />
+      <path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21" opacity="0.6" />
+    </>
+  ),
+  // Lightning bolt
+  automation: (
+    <>
+      <path d="M13.5 2.5L5 13.5h6.2l-1 8L19 10.4h-6.3l.8-7.9z" />
+    </>
+  ),
+  // Database
+  database: (
+    <>
+      <ellipse cx="12" cy="5.5" rx="7" ry="2.6" />
+      <path d="M5 5.5v13c0 1.45 3.1 2.6 7 2.6s7-1.15 7-2.6v-13" />
+      <path d="M5 12c0 1.45 3.1 2.6 7 2.6s7-1.15 7-2.6" opacity="0.7" />
+    </>
+  ),
+  // Continuous cycle with a check
+  mlops: (
+    <>
+      <path d="M20 12a8 8 0 0 1-14.2 5M4 12a8 8 0 0 1 14.2-5" />
+      <path d="M18.6 3.4V7h-3.6M5.4 20.6V17H9" />
+      <path d="M9 12.2l2.1 2.1 4-4.2" />
+    </>
+  ),
+  // Cloud with a sparkle
+  saas: (
+    <>
+      <path d="M7 19h10.4a4.1 4.1 0 0 0 .7-8.15A6.2 6.2 0 0 0 6.2 9.5 4.75 4.75 0 0 0 7 19z" />
+      <path d="M12 10.2l.75 1.95 1.95.75-1.95.75L12 15.6l-.75-1.95-1.95-.75 1.95-.75.75-1.95z" />
     </>
   ),
 };
