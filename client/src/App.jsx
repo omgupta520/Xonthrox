@@ -9,8 +9,10 @@ import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 import Skills from "./pages/Skills.jsx";
 import SkillDetail from "./pages/SkillDetail.jsx";
+import Products from "./pages/Products.jsx";
 
 // Tiny router:
+//   /products       -> Products page
 //   /skills         -> Skills page
 //   /skills/<slug>  -> that skill's syllabus & roadmap
 //   anything else   -> home page
@@ -18,7 +20,8 @@ const path = window.location.pathname.replace(/\/+$/, "") || "/";
 const skillMatch = path.match(/^\/skills\/([\w-]+)$/);
 
 export default function App() {
-  const page = path === "/skills" || skillMatch ? "skills" : "home";
+  const page =
+    path === "/products" ? "products" : path === "/skills" || skillMatch ? "skills" : "home";
 
   // Coming from another page (e.g. /skills -> /#about), the browser tries to
   // jump to the section before React has drawn it, so scroll once rendered.
@@ -32,7 +35,9 @@ export default function App() {
     <>
       <Navbar page={page} />
       <main>
-        {skillMatch ? (
+        {page === "products" ? (
+          <Products />
+        ) : skillMatch ? (
           <SkillDetail slug={skillMatch[1]} />
         ) : page === "skills" ? (
           <Skills />
