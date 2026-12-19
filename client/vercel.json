@@ -3,6 +3,14 @@
     {
       "source": "/api/:path*",
       "destination": "https://xonthrox.onrender.com/api/:path*"
+    },
+    {
+      "source": "/skills",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/skills/:slug",
+      "destination": "/index.html"
     }
   ]
 }

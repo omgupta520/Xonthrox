@@ -37,7 +37,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <a href="#top" className="brand">
+            <a href="/" className="brand">
               <img src="/logo.svg" alt="Xonthrox" style={{ width: 36, height: 36 }} />
               <span>XONTHROX</span>
             </a>
