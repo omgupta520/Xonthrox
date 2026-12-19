@@ -5,6 +5,10 @@
       "destination": "https://xonthrox.onrender.com/api/:path*"
     },
     {
+      "source": "/products",
+      "destination": "/index.html"
+    },
+    {
       "source": "/skills",
       "destination": "/index.html"
     },

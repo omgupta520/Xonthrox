@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "/#about", label: "About" },
   { href: "/#services", label: "Solutions" },
+  { href: "/products", label: "Products", page: "products" },
   { href: "/skills", label: "Skills", page: "skills" },
   { href: "/#why", label: "Why Xonthrox" },
   { href: "/#stats", label: "Impact" },

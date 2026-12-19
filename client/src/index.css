@@ -646,6 +646,108 @@ img {
   .featured-points { grid-template-columns: 1fr; }
 }
 
+/* Products page */
+.product-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.filter-chip {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.filter-chip:hover {
+  color: var(--text);
+}
+.filter-chip.active {
+  color: #05060d;
+  border-color: transparent;
+  background: var(--grad);
+  box-shadow: 0 0 22px -4px rgba(139, 92, 246, 0.7);
+}
+.product-search {
+  font: inherit;
+  color: var(--text);
+  width: 260px;
+  max-width: 100%;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--panel);
+  outline: none;
+}
+.product-search:focus {
+  border-color: var(--cyan);
+}
+.product-empty {
+  color: var(--muted);
+  margin-top: 48px;
+}
+.product-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.status-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.status-live { color: #4ade80; background: rgba(74, 222, 128, 0.08); }
+.status-beta { color: #60a5fa; background: rgba(96, 165, 250, 0.08); }
+.status-coming-soon { color: #fbbf24; background: rgba(251, 191, 36, 0.08); }
+.product-category {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c1);
+}
+.product-card h3 {
+  margin: 6px 0 4px;
+}
+.card p.product-tagline {
+  color: var(--text);
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.product-card .product-features {
+  grid-template-columns: 1fr;
+  margin: 16px 0 24px;
+}
+.product-card .topic-list li::before {
+  color: var(--c1);
+}
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .product-search { width: 100%; }
+}
+
 /* Skill syllabus / roadmap page */
 .back-link {
   display: inline-block;
@@ -1023,7 +1125,11 @@ img {
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 720px) {
+/* Navbar collapses into the ☰ menu below 1024px (7 links don't fit) */
+@media (max-width: 1200px) {
+  .nav-links { gap: 24px; }
+}
+@media (max-width: 1024px) {
   .nav-links { display: none; }
   .nav-links.open {
     display: flex;
@@ -1044,6 +1150,9 @@ img {
     border-bottom: 1px solid var(--border);
   }
   .nav-toggle { display: block; }
+}
+
+@media (max-width: 720px) {
   .nav-cta .btn-ghost,
   .nav-cta .btn-primary { display: none; }
   .section { padding: 80px 0; }
