@@ -472,6 +472,240 @@ img {
   font-size: 0.94rem;
 }
 
+/* Skills page */
+.skills-page {
+  padding-top: 150px; /* clear the fixed navbar */
+}
+.skill-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.skill-tags li {
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(34, 211, 238, 0.05);
+  color: var(--text);
+}
+.nav-links a.active {
+  color: var(--text);
+}
+/* Skill cards & icons — each skill sets --c1 (light) and --c2 (deep) */
+.skill-icon {
+  --c1: #22d3ee;
+  --c2: #8b5cf6;
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--c2) 22%, #10142e), #0a0c1a) padding-box,
+    linear-gradient(135deg, var(--c1), color-mix(in srgb, var(--c2) 35%, transparent), var(--c2)) border-box;
+  box-shadow:
+    0 8px 26px -10px color-mix(in srgb, var(--c2) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.skill-card .skill-icon,
+.skill-themed .skill-icon {
+  --c1: inherit;
+  --c2: inherit;
+}
+.skill-icon-lg {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+}
+.card:hover .skill-icon {
+  transform: translateY(-2px) scale(1.06);
+  box-shadow:
+    0 12px 36px -8px color-mix(in srgb, var(--c2) 85%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+a.skill-card {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(120% 70% at 0% 0%, color-mix(in srgb, var(--c2) 16%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--panel), var(--bg-2));
+}
+a.skill-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  opacity: 0.85;
+}
+a.skill-card:hover {
+  border-color: color-mix(in srgb, var(--c1) 55%, transparent);
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--c2) 60%, transparent);
+}
+a.skill-card .skill-tags li {
+  border-color: color-mix(in srgb, var(--c1) 30%, transparent);
+  background: color-mix(in srgb, var(--c2) 10%, transparent);
+}
+a.skill-card .arrow {
+  margin-top: auto;
+  padding-top: 18px;
+  opacity: 1;
+  transform: none;
+  color: var(--c1);
+}
+
+/* Skill syllabus / roadmap page */
+.back-link {
+  display: inline-block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+  transition: color 0.2s ease;
+}
+.back-link:hover {
+  color: var(--cyan);
+}
+.skill-hero .skill-icon {
+  margin-bottom: 20px;
+}
+.skill-meta {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+.skill-meta li {
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--muted);
+}
+.roadmap {
+  list-style: none;
+  position: relative;
+  margin-top: 56px;
+  padding-left: 64px;
+  display: grid;
+  gap: 22px;
+}
+.roadmap::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--cyan), var(--violet), var(--magenta));
+  opacity: 0.5;
+}
+.roadmap-item {
+  position: relative;
+}
+.roadmap-dot {
+  position: absolute;
+  left: -64px;
+  top: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #05060d;
+  background: var(--grad);
+  box-shadow: 0 0 0 6px var(--bg);
+}
+.roadmap-card {
+  padding: 24px 28px;
+}
+.roadmap-card h3 {
+  margin: 10px 0 12px;
+}
+.stage {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+}
+.stage-foundation { color: var(--cyan); }
+.stage-core { color: #60a5fa; }
+.stage-advanced { color: #a78bfa; }
+.stage-projects { color: #e879f9; }
+.topic-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+.topic-list li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.topic-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--cyan);
+  font-weight: 700;
+}
+/* Syllabus page tinted with the skill's colors */
+.skill-themed .roadmap::before {
+  background: linear-gradient(180deg, var(--c1), var(--c2));
+}
+.skill-themed .roadmap-dot {
+  background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+.skill-themed .roadmap-card {
+  border-left: 3px solid color-mix(in srgb, var(--c1) 60%, transparent);
+}
+.skill-themed .topic-list li::before {
+  color: var(--c1);
+}
+.skill-themed .skill-hero .gradient-text {
+  background: linear-gradient(100deg, var(--c1), var(--c2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.skill-themed .eyebrow {
+  color: var(--c1);
+  border-color: color-mix(in srgb, var(--c1) 40%, transparent);
+  background: color-mix(in srgb, var(--c1) 8%, transparent);
+}
+.skill-themed .skill-tags li {
+  border-color: color-mix(in srgb, var(--c1) 35%, transparent);
+  background: color-mix(in srgb, var(--c2) 12%, transparent);
+}
+.skill-themed .back-link:hover {
+  color: var(--c1);
+}
+
+@media (max-width: 720px) {
+  .roadmap { padding-left: 52px; }
+  .roadmap::before { left: 17px; }
+  .roadmap-dot { left: -52px; width: 36px; height: 36px; font-size: 0.9rem; }
+  .roadmap-card { padding: 20px; }
+  .topic-list { grid-template-columns: 1fr; }
+}
+
 /* CTA band */
 .cta-band {
   position: relative;
