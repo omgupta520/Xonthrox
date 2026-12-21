@@ -95,12 +95,13 @@ export default function Products() {
                   ))}
                 </ul>
                 <div className="product-actions">
-                  <a href="/#contact" className="btn btn-primary">
-                    {p.status === "Coming soon" ? "Join waitlist" : "Request a demo"}
-                  </a>
-                  {p.link && (
-                    <a href={p.link} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">
-                      Visit →
+                  {p.link ? (
+                    <a href={p.link} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                      {p.cta || "Visit"} →
+                    </a>
+                  ) : (
+                    <a href="/#contact" className="btn btn-primary">
+                      {p.cta || (p.status === "Coming soon" ? "Join waitlist" : "Request a demo")}
                     </a>
                   )}
                 </div>

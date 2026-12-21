@@ -12,7 +12,7 @@
 //    category  Used for the filter buttons (any text; new ones appear
 //              automatically)
 //    status    "Live", "Beta" or "Coming soon"
-//    icon      One of: saas, generative-ai, agentic-ai, automation,
+//    icon      One of: ebook, saas, generative-ai, agentic-ai, automation,
 //              data-science, database, ai-ml, strategy, mlops,
 //              software-development, programming, cybersecurity, dsa,
 //              interview-preparation
@@ -20,11 +20,35 @@
 //    tagline   One short line under the name
 //    desc      A sentence or two about the product
 //    features  3–4 short bullet points
-//    link      Optional: a URL for a "Visit" button (e.g. the product's
-//              website). Leave out to show only "Request a demo".
+//    cta       Optional: the main button's text (default "Request a demo",
+//              or "Join waitlist" for Coming soon)
+//    link      Optional: where the main button goes — e.g. a payment page
+//              (Razorpay, Instamojo, Gumroad) or the product's website.
+//              Opens in a new tab. Leave out and the button goes to the
+//              contact form instead.
 // ─────────────────────────────────────────────────────────────────────────
 
 export const products = [
+  {
+    name: "Hired in 7 Days",
+    category: "Ebooks",
+    status: "Live",
+    icon: "ebook",
+    colors: ["#fde68a", "#f59e0b"],
+    tagline: "The Tech Job Hunt Playbook · by Om Gupta",
+    desc: "12 insider strategies recruiters use that most job seekers never hear about — for freshers, interns and working professionals.",
+    features: [
+      "12 strategies: find jobs, insider moves, get hired",
+      "7-day rapid job plan & urgent-hiring keywords",
+      "ATS resume guide & copy-paste recruiter messages",
+      "Bonus: 290+ company recruiter list",
+      "Bonus: salary negotiation scripts",
+    ],
+    cta: "Buy the ebook",
+    // Paste your payment page link here (Razorpay / Instamojo / Gumroad…)
+    // and the button will take buyers straight to it:
+    // link: "https://rzp.io/l/your-link",
+  },
   {
     name: "Xonthrox Copilot",
     category: "AI SaaS",
