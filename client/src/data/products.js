@@ -45,9 +45,7 @@ export const products = [
       "Bonus: salary negotiation scripts",
     ],
     cta: "Buy the ebook",
-    // Paste your payment page link here (Razorpay / Instamojo / Gumroad…)
-    // and the button will take buyers straight to it:
-    // link: "https://rzp.io/l/your-link",
+    link: "https://rzp.io/rzp/MyXuGmH9",
   },
   {
     name: "Xonthrox Copilot",
